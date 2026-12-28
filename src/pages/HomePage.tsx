@@ -21,16 +21,18 @@ const FORMAT_FILTER_OPTIONS: FilterCapsuleOption<PublicationFormat | ''>[] = [
   { value: 'post', label: PUBLICATION_FORMAT_LABELS.post },
 ];
 
-const HOME_MAX_ITEMS = 6;
+const HOME_MAX_ITEMS = 4;
+const HOME_DESCRIPTION = 'Учись использовать нейросети в жизни и работе';
 
 export function HomePage() {
   useDocumentMeta({
     title: `${SITE_CONFIG.siteName} — образовательная платформа об искусственном интеллекте`,
-    description: SITE_CONFIG.description,
+    description: HOME_DESCRIPTION,
     canonicalPath: ROUTES.home,
   });
 
   const { isSaved, toggleSaved } = useSavedItems();
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [categories, setCategories] = useState<Category[]>([]);
   const [allPublications, setAllPublications] = useState<Publication[]>([]);
   const [activeFormat, setActiveFormat] = useState<PublicationFormat | ''>('');
@@ -42,6 +44,10 @@ export function HomePage() {
         if (!active) return;
         setCategories(cats);
         setAllPublications(pubs);
+        setStatus('ready');
+      },
+      () => {
+        if (active) setStatus('error');
       }
     );
     return () => {
@@ -70,60 +76,73 @@ export function HomePage() {
   }, [allPublications, activeFormat]);
 
   return (
-    <div className="space-y-14 lg:space-y-16">
-      <header className="space-y-4">
-        <h1 className="max-w-3xl text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text)] sm:text-[42px] lg:text-[48px]">
+    <div className="space-y-8 sm:space-y-10">
+      <header className="space-y-2">
+        <h1 className="max-w-3xl text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text)] sm:text-[36px]">
           {SITE_CONFIG.siteName}
         </h1>
         <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-[16px]">
-          {SITE_CONFIG.description}
+          {HOME_DESCRIPTION}
         </p>
       </header>
 
-      <section className="space-y-6">
-        <div className="space-y-4">
-          <SectionHeader
-            title="Свежие материалы"
-            action={
-              <Link
-                to={activeFormat ? `${ROUTES.learn}?format=${activeFormat}` : ROUTES.learn}
-                className="text-[13.5px] font-medium text-[var(--text-secondary)] no-underline hover:text-[var(--text)] whitespace-nowrap"
-              >
-                Все материалы ({allPublications.length})
-              </Link>
-            }
-          />
-          <FilterCapsuleBar
-            label="Фильтр по формату материала"
-            options={FORMAT_FILTER_OPTIONS}
-            value={activeFormat}
-            onChange={setActiveFormat}
-          />
-        </div>
+      {status === 'loading' ? (
+        <p role="status" className="text-[var(--text-secondary)]">Загружаем материалы…</p>
+      ) : status === 'error' ? (
+        <p role="alert">Не удалось загрузить материалы. Обновите страницу.</p>
+      ) : (
+        <>
+          {categories.length > 0 && (
+            <section className="space-y-4">
+              <SectionHeader title="Направления обучения" />
+              <div className="grid grid-cols-2 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(196px,1fr))] md:gap-4">
+                {categories.map((cat) => (
+                  <CategoryCard
+                    key={cat.id}
+                    category={cat}
+                    publicationCount={countByCategoryId[cat.id] ?? 0}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
 
-        <PublicationGrid
-          publications={filteredPublications}
-          categoriesById={categoriesById}
-          isSaved={isSaved}
-          onToggleSave={toggleSaved}
-        />
-      </section>
+          <section className="space-y-6">
+            <div className="space-y-4">
+              <SectionHeader
+                title="Свежие материалы"
+                action={
+                  <Link
+                    to={ROUTES.learn}
+                    className="text-[13.5px] font-medium text-[var(--text-secondary)] no-underline hover:text-[var(--text)] whitespace-nowrap"
+                  >
+                    Весь каталог
+                  </Link>
+                }
+              />
+              <FilterCapsuleBar
+                label="Фильтр по формату материала"
+                options={FORMAT_FILTER_OPTIONS}
+                value={activeFormat}
+                onChange={setActiveFormat}
+              />
+            </div>
 
-      <section className="space-y-6">
-        <SectionHeader
-          title="Категории"
-          description="Девять направлений для практического освоения искусственного интеллекта."
-        />
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4">
-          {categories.map((cat) => (
-            <CategoryCard
-              key={cat.id}
-              category={cat}
-              publicationCount={countByCategoryId[cat.id] ?? 0}
-            />
-          ))}
-        </div>
-      </section>
+            {filteredPublications.length > 0 ? (
+              <PublicationGrid
+                publications={filteredPublications}
+                categoriesById={categoriesById}
+                isSaved={isSaved}
+                onToggleSave={toggleSaved}
+              />
+            ) : (
+              <p role="status" className="text-[var(--text-secondary)]">
+                {activeFormat ? 'Материалов этого формата пока нет.' : 'Публикаций пока нет.'}
+              </p>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }
