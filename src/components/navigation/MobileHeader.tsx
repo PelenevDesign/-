@@ -18,7 +18,7 @@ export function MobileHeader({ theme, onToggleTheme }: MobileHeaderProps) {
   const isDark = theme === 'dark';
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg)]/85 px-4 backdrop-blur-md lg:hidden">
+    <header className="sticky top-0 z-30 flex min-h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] items-center justify-between border-b border-[var(--border)] bg-[var(--bg)]/85 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] backdrop-blur-md lg:hidden">
       <NavLink
         to={ROUTES.home}
         className="text-[15px] font-semibold tracking-tight text-[var(--text)] no-underline whitespace-nowrap shrink-0"
@@ -28,14 +28,14 @@ export function MobileHeader({ theme, onToggleTheme }: MobileHeaderProps) {
 
       <div className="flex items-center gap-2 shrink-0">
         <IconCircleButton
-          size="sm"
+          className="min-h-11! min-w-11!"
           label="Поиск материалов"
           onClick={() => navigate(ROUTES.search)}
         >
           <Search className="h-4 w-4" />
         </IconCircleButton>
         <IconCircleButton
-          size="sm"
+          className="min-h-11! min-w-11!"
           label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
           onClick={onToggleTheme}
         >

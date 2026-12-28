@@ -5,26 +5,24 @@ export interface NavItem {
   label: string;
   shortLabel?: string;
   to: string;
-  icon: 'home' | 'book' | 'search' | 'bookmark' | 'info' | 'shield';
+  icon: 'home' | 'book' | 'search' | 'bookmark' | 'info';
   matchExact?: boolean;
 }
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Главная', to: ROUTES.home, icon: 'home', matchExact: true },
-  { id: 'learn', label: 'Каталог материалов', shortLabel: 'Материалы', to: ROUTES.learn, icon: 'book' },
+  { id: 'learn', label: 'Каталог материалов', shortLabel: 'Каталог', to: ROUTES.learn, icon: 'book' },
   { id: 'search', label: 'Поиск', to: ROUTES.search, icon: 'search' },
   { id: 'saved', label: 'Избранное', to: ROUTES.saved, icon: 'bookmark' },
-  { id: 'about', label: 'О платформе', shortLabel: 'О нас', to: ROUTES.about, icon: 'info' },
 ];
 
 export const SYSTEM_NAV_ITEMS: NavItem[] = [
-  { id: 'admin', label: 'Администрирование', shortLabel: 'Админ', to: ROUTES.admin, icon: 'shield' },
+  { id: 'about', label: 'О платформе', to: ROUTES.about, icon: 'info' },
 ];
 
 export const MOBILE_BOTTOM_NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Главная', to: ROUTES.home, icon: 'home', matchExact: true },
-  { id: 'learn', label: 'Материалы', to: ROUTES.learn, icon: 'book' },
+  { id: 'learn', label: 'Каталог', to: ROUTES.learn, icon: 'book' },
   { id: 'search', label: 'Поиск', to: ROUTES.search, icon: 'search' },
   { id: 'saved', label: 'Избранное', to: ROUTES.saved, icon: 'bookmark' },
-  { id: 'about', label: 'О проекте', to: ROUTES.about, icon: 'info' },
 ];

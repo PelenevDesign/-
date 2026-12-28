@@ -1,4 +1,4 @@
-import { Bookmark, BookOpen, Home, Info, Search, Shield } from 'lucide-react';
+import { Bookmark, BookOpen, Home, Info, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { PRIMARY_NAV_ITEMS, SITE_CONFIG, SYSTEM_NAV_ITEMS, type NavItem } from '../../config';
@@ -14,7 +14,6 @@ const NAV_ICONS: Record<NavItem['icon'], typeof Home> = {
   search: Search,
   bookmark: Bookmark,
   info: Info,
-  shield: Shield,
 };
 
 interface SidebarProps {

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { SITE_CONFIG } from '../../config';
 import { useSavedItems, useTheme } from '../../hooks';
 import { ROUTES } from '../../router/routes';
@@ -15,6 +15,13 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  useEffect(() => {
+    if (navigationType === 'PUSH') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, navigationType]);
+
   const { theme, toggleTheme } = useTheme();
   const { savedIds } = useSavedItems();
   const [categories, setCategories] = useState<Category[]>([]);
@@ -51,7 +58,7 @@ export function AppShell({ children }: AppShellProps) {
 
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-12 lg:py-12 lg:pb-16"
+          className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-12 lg:py-12 lg:pb-16"
         >
           {children}
         </main>
@@ -64,10 +71,7 @@ export function AppShell({ children }: AppShellProps) {
                 О платформе
               </Link>
               <Link to={ROUTES.learn} className="text-inherit no-underline hover:text-[var(--text)]">
-                Материалы
-              </Link>
-              <Link to={ROUTES.admin} className="text-inherit no-underline hover:text-[var(--text)]">
-                Администрирование
+                Каталог
               </Link>
             </div>
           </div>
