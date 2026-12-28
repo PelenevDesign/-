@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Шаблон карты сайта для этапа локальных данных.
+  В продакшене (Next.js app/sitemap.ts или серверный генератор) список URL
+  формируется динамически из базы данных для опубликованных категорий и материалов.
+  Разделы /admin и /saved намеренно исключены из индексации.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://example.com/learn</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://example.com/search</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://example.com/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://example.com/category/osnovy-ii</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/marketing-i-socseti</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/dizajn</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/videomontazh</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/dokumenty</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/prezentacii</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/seo-i-analitika</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/avtomatizaciya</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/category/ii-dlya-biznesa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/chto-takoe-neyroseti-prostymi-slovami</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/kontent-plan-s-ii-za-20-minut</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/struktura-prompta-dlya-dizayn-brifa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/avtomatizaciya-zayavok-bez-koda</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/scenarij-subtitry-i-narezka-video</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/konspekty-vstrech-i-otchety-s-ii</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/struktura-prezentacii-za-10-minut</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/struktura-stati-i-seo-zaprosy</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.com/lesson/vnedrenie-ii-v-nebolshoy-komande</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

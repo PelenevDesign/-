@@ -1,0 +1,6 @@
+{
+  "name": "Про ИИ просто",
+  "description": "Образовательная веб-платформа об искусственном интеллекте, дизайне, маркетинге, автоматизации и цифровых инструментах.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

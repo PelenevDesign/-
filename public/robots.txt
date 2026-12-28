@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /saved
+
+# Замените домен на боевой URL при деплое
+Sitemap: https://example.com/sitemap.xml

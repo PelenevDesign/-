@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про ИИ просто — образовательная платформа об искусственном интеллекте</title>
+    <meta
+      name="description"
+      content="Простые гайды, видеоуроки, посты и подборки промптов по искусственному интеллекту, дизайну, маркетингу и автоматизации."
+    />
+    <meta property="og:title" content="Про ИИ просто — образовательная платформа об ИИ" />
+    <meta
+      property="og:description"
+      content="Простые гайды, видеоуроки, посты и подборки промптов по искусственному интеллекту, дизайну, маркетингу и автоматизации."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Про ИИ просто" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Про ИИ просто — образовательная платформа об ИИ" />
+    <meta
+      name="twitter:description"
+      content="Простые гайды, видеоуроки, посты и подборки промптов по ИИ, дизайну, маркетингу и автоматизации."
+    />
+    <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Про ИИ" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('pro-ai-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Про ИИ просто",
+        "description": "Образовательная веб-платформа об искусственном интеллекте, дизайне, маркетинге, автоматизации и цифровых инструментах.",
+        "inLanguage": "ru"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
