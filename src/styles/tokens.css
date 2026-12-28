@@ -1,25 +1,25 @@
 :root {
   /* Reference #1: crisp neutral light canvas */
-  --bg: #f7f7f8;
-  --bg-sidebar: #f2f2f4;
+  --bg: #f5f6f8;
+  --bg-sidebar: #e9ebef;
   --bg-surface: #ffffff;
-  --bg-muted: #ececef;
-  --bg-hover: rgba(17, 17, 19, 0.045);
-  --surface-active: rgba(17, 17, 19, 0.075);
+  --bg-muted: #e1e4e9;
+  --bg-hover: rgba(17, 17, 19, 0.065);
+  --surface-active: rgba(17, 17, 19, 0.12);
 
-  --border: rgba(17, 17, 19, 0.08);
+  --border: rgba(17, 17, 19, 0.12);
   --border-strong: rgba(17, 17, 19, 0.16);
 
   --text: #111113;
-  --text-secondary: #52525b;
-  --text-muted: #6e6e7a;
+  --text-secondary: #424550;
+  --text-muted: #555966;
 
   --accent: #111113;
   --accent-hover: #27272c;
   --accent-fg: #fafafa;
 
   /* Capsule filter tokens */
-  --capsule-bg: #ebecef;
+  --capsule-bg: #e3e5ea;
   --capsule-fg: #3f3f46;
   --capsule-active-bg: #111113;
   --capsule-active-fg: #ffffff;

@@ -20,7 +20,7 @@ export function CategoryCard({ category, publicationCount }: CategoryCardProps) 
   return (
     <Link
       to={ROUTES.category(category.slug)}
-      className="group relative block rounded-[var(--radius-category)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      className="group relative block min-w-0 rounded-[var(--radius-category)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     >
       <OrganicFluidArtwork
         paletteKey={category.id}
@@ -28,11 +28,11 @@ export function CategoryCard({ category, publicationCount }: CategoryCardProps) 
         scrim="bottom"
         className="rounded-[var(--radius-category)]"
       >
-        <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-4 sm:p-5">
-          <h3 className="text-[15px] font-semibold leading-snug tracking-tight text-white sm:text-[16px]">
+        <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-3 sm:p-5">
+          <h3 className="text-[clamp(14px,3.8vw,16px)] font-semibold leading-tight tracking-tight text-balance text-white [overflow-wrap:anywhere] sm:text-[17px] lg:text-[20px]">
             {category.name}
           </h3>
-          <p className="mt-1 text-[12px] tabular-nums text-white/75">
+          <p className="mt-1 text-[12px] tabular-nums text-white/90">
             {publicationCount}{' '}
             {pluralizeRu(publicationCount, 'материал', 'материала', 'материалов')}
           </p>

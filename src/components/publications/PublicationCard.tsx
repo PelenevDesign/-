@@ -2,7 +2,7 @@ import { Bookmark } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../router/routes';
 import { PUBLICATION_FORMAT_LABELS, type Category, type Publication } from '../../types';
-import { cn } from '../../utils';
+import { isSafeHttpUrl } from '../../utils';
 import { IconCircleButton, OrganicFluidArtwork } from '../ui';
 
 interface PublicationCardProps {
@@ -28,12 +28,13 @@ export function PublicationCard({
   onToggleSave,
   seedOffset = 11,
 }: PublicationCardProps) {
+  const cover = publication.cover;
   return (
-    <article className="group flex flex-col">
+    <article className="group flex min-w-0 flex-col [overflow-wrap:anywhere]">
       <div className="relative">
         <Link
           to={ROUTES.lesson(publication.slug)}
-          className="block rounded-[var(--radius-cover)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="relative block overflow-hidden rounded-[var(--radius-cover)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           aria-label={publication.title}
         >
           <OrganicFluidArtwork
@@ -42,25 +43,32 @@ export function PublicationCard({
             aspect="video"
             className="rounded-[var(--radius-cover)]"
           />
+          {cover && cover.url !== '/placeholder-media.svg' && isSafeHttpUrl(cover.url) && (
+            <img
+              key={cover.url}
+              src={cover.url}
+              alt={cover.alt}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+              onError={(event) => { event.currentTarget.hidden = true; }}
+            />
+          )}
         </Link>
 
         <IconCircleButton
-          size="sm"
+          aria-pressed={saved}
           tone="overlay"
           active={saved}
-          label={saved ? 'Убрать из избранного' : 'Сохранить в избранное'}
+          label={`В избранном — ${publication.title}`}
           onClick={() => onToggleSave(publication.id)}
-          className={cn(
-            'absolute right-3 top-3 transition-opacity duration-150',
-            saved ? 'opacity-100' : 'opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
-          )}
+          className="absolute right-2 top-2 min-h-11! min-w-11! focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <Bookmark className="h-3.5 w-3.5" fill={saved ? 'currentColor' : 'none'} />
+          <Bookmark className="h-5 w-5" fill={saved ? 'currentColor' : 'none'} />
         </IconCircleButton>
       </div>
 
-      <div className="mt-3.5 space-y-1.5">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] text-[var(--text-muted)]">
+      <div className="mt-4 space-y-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium leading-5 text-[var(--text-muted)]">
           <span>{PUBLICATION_FORMAT_LABELS[publication.format]}</span>
           {category && (
             <>
@@ -77,7 +85,7 @@ export function PublicationCard({
           <span className="tabular-nums">{publication.duration.minutes} мин</span>
         </div>
 
-        <h3 className="text-[17px] font-semibold leading-snug tracking-tight text-[var(--text)]">
+        <h3 className="text-[19px] sm:text-[21px] font-semibold leading-[1.28] text-pretty tracking-tight text-[var(--text)]">
           <Link
             to={ROUTES.lesson(publication.slug)}
             className="text-inherit no-underline transition-opacity duration-150 hover:opacity-80"
@@ -86,7 +94,7 @@ export function PublicationCard({
           </Link>
         </h3>
 
-        <p className="line-clamp-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+        <p className="line-clamp-2 text-[15px] leading-[1.55] text-[var(--text-secondary)]">
           {publication.excerpt}
         </p>
       </div>

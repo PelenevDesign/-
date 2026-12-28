@@ -11,8 +11,8 @@ export interface FluidPalette {
   lobes: [string, string, string, string];
   highlight: string;
   rim: string;
-  /** Смещение/угол складок для уникального рисунка каждой карточки */
-  foldSeed: number;
+  light: [number, number, number]; // x, y и радиус источника света
+  layers: string[];
 }
 
 export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
@@ -23,7 +23,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#3446a8', '#5e7be0', '#9ab2f5', '#e9d8ca'],
     highlight: '#dbe4ff',
     rim: 'rgba(235, 242, 255, 0.34)',
-    foldSeed: 1,
+    light: [66, 30, 54],
+    layers: [
+      'M-5 75 Q20 2 105 16 V105 H-5Z',
+      'M-5 30 C43 85 54 -15 105 9 V105 H-5Z',
+      'M-5 78 C25 42 62 85 105 20 V105 H-5Z',
+    ],
   },
   'cat-marketing': {
     id: 'cat-marketing',
@@ -32,7 +37,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#8c2f47', '#c85549', '#e58d67', '#f6c8a8'],
     highlight: '#ffe0c7',
     rim: 'rgba(255, 224, 199, 0.32)',
-    foldSeed: 2,
+    light: [36, 42, 40],
+    layers: [
+      'M-5 -5 H83 C115 80 0 21 20 105 H-5Z',
+      'M-5 7 C79 6 13 79 105 41 V105 H-5Z',
+      'M-5 22 C63 37 5 93 105 56 V105 H-5Z',
+    ],
   },
   'cat-design': {
     id: 'cat-design',
@@ -41,7 +51,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#1f5f4e', '#4c8f78', '#98bfb0', '#d9e09b'],
     highlight: '#e8f0d8',
     rim: 'rgba(232, 240, 216, 0.30)',
-    foldSeed: 3,
+    light: [72, 18, 65],
+    layers: [
+      'M5 105 Q-5 8 76 -5 Q70 72 5 105',
+      'M16 105 Q20 28 106 13 Q78 90 16 105',
+      'M25 105 Q52 49 105 50 V105Z',
+    ],
   },
   'cat-video': {
     id: 'cat-video',
@@ -50,7 +65,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#6f2643', '#ab4c5f', '#d4827f', '#efc3a4'],
     highlight: '#f7d9c6',
     rim: 'rgba(247, 217, 198, 0.28)',
-    foldSeed: 4,
+    light: [48, 32, 35],
+    layers: [
+      'M-5 4 C35 72 90 -17 105 23 V105 H-5Z',
+      'M-5 89 C0 17 68 -6 105 63 C65 31 32 61 26 105Z',
+      'M-5 48 Q48 105 105 22 V105 H-5Z',
+    ],
   },
   'cat-docs': {
     id: 'cat-docs',
@@ -59,7 +79,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#304a63', '#5a7894', '#9cb2c4', '#dce2e6'],
     highlight: '#e8edf2',
     rim: 'rgba(232, 237, 242, 0.30)',
-    foldSeed: 5,
+    light: [29, 10, 78],
+    layers: [
+      'M-5 67 L60 -5 H105 V105 H-5Z',
+      'M-5 90 C15 28 66 45 87 -5 H105 V105 H-5Z',
+      'M-5 105 Q22 57 105 31 V105Z',
+    ],
   },
   'cat-presentations': {
     id: 'cat-presentations',
@@ -68,7 +93,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#6d4c2f', '#a67649', '#cfa77e', '#efe0c4'],
     highlight: '#f8ecd4',
     rim: 'rgba(248, 236, 212, 0.32)',
-    foldSeed: 6,
+    light: [53, 46, 50],
+    layers: [
+      'M-5 80 A55 55 0 1 1 105 80 V105 H-5Z',
+      'M18 86 A33 33 0 0 1 84 86Z',
+      'M-5 48 Q54 104 105 47 V105 H-5Z',
+    ],
   },
   'cat-seo': {
     id: 'cat-seo',
@@ -77,7 +107,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#1b5a68', '#3c8c99', '#81bcc2', '#d7e8e3'],
     highlight: '#dff2ef',
     rim: 'rgba(223, 242, 239, 0.30)',
-    foldSeed: 7,
+    light: [24, 46, 48],
+    layers: [
+      'M-5 22 Q43 2 105 50 V105 H-5Z',
+      'M-5 57 C29 77 48 4 105 12 V105 H-5Z',
+      'M-5 65 C25 21 69 87 105 32 V105 H-5Z',
+    ],
   },
   'cat-automation': {
     id: 'cat-automation',
@@ -86,7 +121,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#33424c', '#57707e', '#8fa5b0', '#cf9f7c'],
     highlight: '#e0e9ed',
     rim: 'rgba(224, 233, 237, 0.28)',
-    foldSeed: 8,
+    light: [70, 50, 43],
+    layers: [
+      'M18 -5 C88 20 -8 68 54 105 H105 V-5Z',
+      'M45 -5 C105 22 18 55 61 105 H105 V-5Z',
+      'M72 -5 C119 40 50 42 81 105 H105 V-5Z',
+    ],
   },
   'cat-business': {
     id: 'cat-business',
@@ -95,7 +135,12 @@ export const CATEGORY_FLUID_PALETTES: Record<string, FluidPalette> = {
     lobes: ['#4d3478', '#785ca3', '#ae9ac9', '#e5d8e8'],
     highlight: '#efe6f5',
     rim: 'rgba(239, 230, 245, 0.30)',
-    foldSeed: 9,
+    light: [47, 26, 59],
+    layers: [
+      'M-5 -5 Q72 4 58 105 H-5Z',
+      'M105 0 Q23 8 42 105 H105Z',
+      'M-5 13 C56 33 22 80 105 55 V105 H-5Z',
+    ],
   },
 };
 
