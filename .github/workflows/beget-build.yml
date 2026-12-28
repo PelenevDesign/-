@@ -1,0 +1,26 @@
+name: Beget build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beget-build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if test -f package-lock.json; then npm ci; else npm install; fi
+      - run: npm run build && test -s dist/.htaccess && test -s dist/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blog-beget
+          path: dist/
+          include-hidden-files: true
+          retention-days: 2
